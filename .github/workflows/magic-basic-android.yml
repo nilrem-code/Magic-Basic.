@@ -26,11 +26,13 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
-      - name: Android SDK
+      - name: Verify Android SDK
         run: |
-          sdkmanager "build-tools;35.0.0" "platform-tools" "platforms;android-35"
-          
+          sdkmanager --version
+          echo "$ANDROID_HOME"
 
       - name: Android Maven plugin
         run: |
@@ -42,7 +44,7 @@ jobs:
 
       - name: Compile Android
         run: |
-          xvfb-run -a mvn -B -P android-test-build install -Dandroid.sdk.path="$ANDROID_SDK_ROOT" -Dandroid.buildToolsVersion=35.0.0 -Dmaven.test.skip=true
+          xvfb-run -a mvn -B -P android-test-build install -Dandroid.sdk.path="$ANDROID_HOME" -Dandroid.buildToolsVersion=35.0.0 -Dmaven.test.skip=true
 
       - name: Downloadable APK
         uses: actions/upload-artifact@v4
@@ -52,3 +54,4 @@ jobs:
             forge-gui-android/target/*-signed-aligned.apk
             forge-gui-android/target/assets.zip
           if-no-files-found: error
+          
