@@ -24,9 +24,13 @@ jobs:
           tar xf maven.tar.gz
           echo "$PWD/apache-maven-3.8.1/bin" >> "$GITHUB_PATH"
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Android SDK
         run: |
           sdkmanager "build-tools;35.0.0" "platform-tools" "platforms;android-35"
+          
 
       - name: Android Maven plugin
         run: |
