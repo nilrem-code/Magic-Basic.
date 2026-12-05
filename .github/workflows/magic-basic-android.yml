@@ -46,12 +46,15 @@ jobs:
         run: |
           xvfb-run -a mvn -B -P android-test-build install -Dandroid.sdk.path="$ANDROID_HOME" -Dandroid.buildToolsVersion=35.0.0 -Dmaven.test.skip=true
 
+      - name: Find generated files
+        run: |
+          find . -type f \( -name "*.apk" -o -name "assets.zip" \) -print
+
       - name: Downloadable APK
         uses: actions/upload-artifact@v4
         with:
           name: Magic-Basic-Android
           path: |
-            forge-gui-android/target/*-signed-aligned.apk
-            forge-gui-android/target/assets.zip
+            **/*.apk
+            **/assets.zip
           if-no-files-found: error
-          
