@@ -1,0 +1,50 @@
+name: Magic Basic Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Maven
+        run: |
+          curl -fL https://archive.apache.org/dist/maven/maven-3/3.8.1/binaries/apache-maven-3.8.1-bin.tar.gz -o maven.tar.gz
+          tar xf maven.tar.gz
+          echo "$PWD/apache-maven-3.8.1/bin" >> "$GITHUB_PATH"
+
+      - name: Android SDK
+        run: |
+          sdkmanager "build-tools;35.0.0" "platform-tools" "platforms;android-35"
+
+      - name: Android Maven plugin
+        run: |
+          DIR="$HOME/.m2/repository/com/simpligility/maven/plugins/android-maven-plugin/4.6.2"
+          mkdir -p "$DIR"
+          BASE="https://github.com/Card-Forge/android-maven-plugin/releases/download/4.6.2"
+          curl -fL "$BASE/android-maven-plugin-4.6.2.jar" -o "$DIR/android-maven-plugin-4.6.2.jar"
+          curl -fL "$BASE/android-maven-plugin-4.6.2.pom" -o "$DIR/android-maven-plugin-4.6.2.pom"
+
+      - name: Compile Android
+        run: |
+          xvfb-run -a mvn -B -P android-test-build install -Dandroid.sdk.path="$ANDROID_SDK_ROOT" -Dandroid.buildToolsVersion=35.0.0 -Dmaven.test.skip=true
+
+      - name: Downloadable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Magic-Basic-Android
+          path: |
+            forge-gui-android/target/*-signed-aligned.apk
+            forge-gui-android/target/assets.zip
+          if-no-files-found: error
