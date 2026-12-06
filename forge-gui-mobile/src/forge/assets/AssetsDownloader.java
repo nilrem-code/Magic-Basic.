@@ -67,7 +67,8 @@ public class AssetsDownloader {
 
         String message;
         boolean connectedToInternet = Forge.getDeviceAdapter().isConnectedToInternet();
-        if (connectedToInternet) {
+        // Magic-Basic must never install upstream Forge APK updates.
+        if (connectedToInternet && !GuiBase.isAndroid()) {
             //currently for desktop/mobile-dev release on github
             final String releaseTag = Forge.getDeviceAdapter().getReleaseTag(GITHUB_RELEASES_ATOM);
             try {
@@ -217,8 +218,11 @@ public class AssetsDownloader {
         Forge.getSplashScreen().prepareForDialogs(); //ensure colors set up for showing message dialogs
 
         boolean canIgnoreDownload = resDir.exists() && FSkin.getAllSkins() != null && !FileUtil.readFileToString(versionFile.file()).isEmpty(); //don't allow ignoring download if resource files haven't been previously loaded
-        if (mandatory && connectedToInternet)
-            canIgnoreDownload = false;
+        // Existing usable resources must not require a network update.
+        if (canIgnoreDownload && advBG.exists()) {
+            run(runnable);
+            return;
+        }
 
         if (!connectedToInternet) {
             message = "Updated resource files cannot be downloaded due to lack of internet connection.\n\n";
@@ -232,6 +236,8 @@ public class AssetsDownloader {
                     if (!canIgnoreDownload) {
                         Forge.isMobileAdventureMode = Forge.advStartup;
                         Forge.exitAnimation(false); //exit if can't ignore download
+                    } else {
+                        run(runnable);
                     }
                 }
             }
