@@ -294,6 +294,7 @@
                             <sign>
                                 <debug>true</debug>
                             </sign>
+                            <renameManifestPackage>io.github.nilremcode.magicbasic</renameManifestPackage>
                             <sdk>
                                 <platform>${androidPlatform}</platform>
                                 <buildTools>${androidBuildTools}</buildTools>
@@ -424,6 +425,7 @@
                             <sign>
                                 <debug>false</debug>
                             </sign>
+                            <renameManifestPackage>io.github.nilremcode.magicbasic</renameManifestPackage>
                             <sdk>
                                 <platform>${androidPlatform}</platform>
                                 <buildTools>${androidBuildTools}</buildTools>
@@ -639,6 +641,7 @@
                             <sign>
                                 <debug>false</debug>
                             </sign>
+                            <renameManifestPackage>io.github.nilremcode.magicbasic</renameManifestPackage>
                             <sdk>
                                 <platform>${androidPlatform}</platform>
                                 <buildTools>${androidBuildTools}</buildTools>
@@ -711,7 +714,7 @@
             <!-- test build signed with embedded debug.keystore from uber-signer -->
             <id>android-dev-build</id>
             <properties>
-                <app.id.dev>forge.app.dev</app.id.dev>
+                <app.id.dev>io.github.nilremcode.magicbasic.dev</app.id.dev>
                 <packaging.type>apk</packaging.type>
             </properties>
             <build>
@@ -825,7 +828,7 @@
                                 </goals>
                                 <configuration>
                                     <versionCodeUpdateFromVersion>false</versionCodeUpdateFromVersion>
-                                    <manifestApplicationLabel>Forge (dev)</manifestApplicationLabel>
+                                    <manifestApplicationLabel>Magic-Basic (dev)</manifestApplicationLabel>
                                     <manifestProviderAuthorities>
                                         <io.sentry.android.core.SentryInitProvider>${app.id.dev}.SentryInitProvider</io.sentry.android.core.SentryInitProvider>
                                         <io.sentry.android.core.SentryPerformanceProvider>${app.id.dev}.SentryPerformanceProvider</io.sentry.android.core.SentryPerformanceProvider>
