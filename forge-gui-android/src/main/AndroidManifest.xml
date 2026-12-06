@@ -39,7 +39,7 @@
         android:largeHeap="true"
         android:resizeableActivity="false">
         <activity
-            android:name=".Launcher"
+            android:name="forge.app.Launcher"
             android:configChanges="density|fontScale|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|touchscreen|uiMode"
             android:theme="@style/Theme.Transparent"
             android:exported="true">
@@ -54,7 +54,7 @@
                 </intent-filter>
         </activity>
         <activity
-            android:name=".Main"
+            android:name="forge.app.Main"
             android:label="@string/app_name"
             android:configChanges="density|fontScale|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|touchscreen|uiMode"
             android:launchMode="singleInstance"
@@ -84,17 +84,18 @@
         <!-- manually added -->
         <provider
             android:name="io.sentry.android.core.SentryInitProvider"
-            android:authorities=".SentryInitProvider"
+            android:authorities="io.github.nilremcode.magicbasic.SentryInitProvider"
             android:exported="false"/>
         <provider
             android:name="io.sentry.android.core.SentryPerformanceProvider"
-            android:authorities=".SentryPerformanceProvider"
+            android:authorities="io.github.nilremcode.magicbasic.SentryPerformanceProvider"
             android:initOrder="200"
             android:exported="false"/>
         <provider
                 android:name="de.cketti.fileprovider.PublicFileProvider"
-                android:authorities="com.mydomain.publicfileprovider"
-                android:exported="true">
+                android:authorities="io.github.nilremcode.magicbasic.publicfileprovider"
+                android:exported="false"
+                android:grantUriPermissions="true">
 
             <meta-data
                     android:name="de.cketti.fileprovider.PUBLIC_FILE_PROVIDER_PATHS"
