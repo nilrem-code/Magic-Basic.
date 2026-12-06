@@ -149,7 +149,7 @@ public class Forge implements ApplicationListener {
                 clipboard = clipboard0;
                 deviceAdapter = deviceAdapter0;
                 //obb directory on android uses the package name as entrypoint
-                GuiBase.setUsingAppDirectory(assetDir0.contains("forge.app"));
+                GuiBase.setUsingAppDirectory(assetDir0.contains("forge.app") || assetDir0.contains("io.github.nilremcode.magicbasic"));
                 GuiBase.setInterface(new GuiMobile(assetDir0));
                 isPortraitMode = androidOrientation;
                 isTabletDevice = isTablet;
